@@ -1,0 +1,508 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-color: #f5f5f5;
+    --text-color: #333;
+    --track-light: #e4e4e4;
+    --track-dark: #222;
+    --thumb-light: #fff;
+    --thumb-dark: #fff;
+    --shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="dark"] {
+    --bg-color: #1a1a1a;
+    --text-color: #f5f5f5;
+    --track-light: #444;
+    --track-dark: #666;
+    --thumb-light: #333;
+    --thumb-dark: #555;
+    --shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+/* Áp dụng transition cho toàn bộ document */
+html {
+    transition: background-color 0.3s ease, color 0.3s ease;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#app {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    min-height: 100vh;
+    padding: 0 20px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    position: relative;
+}
+#slogan{
+    display: block;
+}
+.tooggle {
+    position: absolute;
+    top: 5px;
+    right: 25px;
+    z-index: 1000;
+}
+
+.switch {
+    position: relative;
+    width: 70px;
+    height: 37px;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+}
+
+.switch-track {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: var(--track-light);
+    border-radius: 40px;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.switch-thumb {
+    position: absolute;
+    left: 4px;
+    bottom: 4px;
+    width: 30px;
+    height: 30px;
+    background-color: var(--thumb-light);
+    border-radius: 50%;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* Khi checkbox được checked */
+#theme-switch:checked + .switch-track {
+    background-color: var(--track-dark);
+}
+
+#theme-switch:checked + .switch-track .switch-thumb {
+    transform: translateX(36px);
+    background-color: var(--thumb-dark);
+}
+
+/* Icon styles */
+.switch-thumb .icon-moon {
+    display: none;
+    font-size: 18px;
+}
+
+.switch-thumb .icon-sun {
+    display: block;
+    font-size: 18px;
+}
+
+#theme-switch:checked + .switch-track .switch-thumb .icon-moon {
+    display: block;
+}
+
+#theme-switch:checked + .switch-track .switch-thumb .icon-sun {
+    display: none;
+}
+
+/* Hover effects */
+.switch:hover .switch-track {
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.switch:hover .switch-thumb {
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* Banner styles */
+.banner {
+    position: relative;
+    padding-top: 70px;
+    text-align: center;
+    width: 100%;
+    height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.banner img {
+    width: 1200px;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.text-banner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 48px;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+    text-align: center;
+    width: 80%;
+}
+
+.note-banner {
+    position: absolute;
+    top: 70%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: rgb(255, 255, 255);
+    font-size: 24px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+}
+.banner button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    font-size: 18px;
+    border: 2px solid #acacac;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.content{
+    display: flex;
+    margin-top: 40px;
+}
+.content-left{
+    width: 50%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: left;
+    color: var(--text-color);
+    gap: 20px;
+}
+#text-block-2{
+    margin-top: 100px;
+}
+.text-content,
+.text-content-2{
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+.content-left h1{
+    font-size: 30px;
+}
+.content-left p{
+    font-size: 18px;
+    line-height: 1.4;
+    text-wrap: wrap;
+}
+.content-left span{
+    width: 80px;
+    height: 7px;
+    background-color: #3b1616;
+    border-radius: 10px;
+}
+.content-right{
+    width: 50%; 
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.content-right-img{
+    width: 100%;
+    height: 540px;
+    border-radius: 10px;
+}
+.content-right img{
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+}
+.nav-header{
+    width: 100%;
+    height: auto;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    z-index: 999;
+    animation: translateIn 0.5s ease forwards;
+    position: sticky;
+    top: 0;
+}
+.nav-header ul{
+    display: flex;
+    list-style: none;
+    padding: 15px 20px;
+    justify-content: right;
+    align-items: center;
+    gap: 50px;
+    line-height: 15px;
+    margin-right: 100px;
+}
+.nav-header ul li a{
+    text-decoration: none;
+    color: var(--text-color);
+    font-size: 18px;
+    transition: color 0.3s ease;
+}
+.nav-header ul li:hover a{
+    color: red;
+    opacity: 50%;
+}
+@keyframes translateIn {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+@keyframes fadeIn {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+@keyframes slideInFromLeft  {
+    from {
+        transform: translateX(-70px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+#firmly{
+    overflow: hidden;
+}
+.home-page {
+    display: none;
+    width: 100%;
+    overflow: hidden;
+}
+.firmly-banner {
+    position: relative;
+    padding-top: 70px;
+    text-align: center;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.firmly-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    image-rendering: crisp-edges; /* Làm nét cạnh */
+    image-rendering: high-quality; /* Chất lượng cao */
+}
+
+.firmly-text-banner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 48px;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+    text-align: center;
+    width: 80%;
+}
+
+.firmly-note-banner {
+    position: absolute;
+    top: 70%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: rgb(255, 255, 255);
+    font-size: 24px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+}
+.board { 
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: 10px; 
+    margin-top: 20px; 
+}
+.sticky-note {
+    background: #ffeb3b; 
+    padding: 10px;
+    width: 150px;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+    font-family: 'Comic Sans MS', cursive;
+    transform: rotate(-2deg);
+}
+
+.sticky-note:nth-child(even){ 
+    background: #ffccbc; 
+    transform: rotate(2deg); 
+}
+.container-gratitude{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    top: 0;
+    
+}
+#gratitude{
+    position: absolute;
+    width: 500px;
+    height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    gap: 20px;
+    padding: 50px;
+    backdrop-filter: blur(5px);
+    border: 0.5px solid rgba(255, 255, 255, 0.3);
+}
+#gratitude span{
+    font-size: 20px;
+    color: var(--bg-color);
+    font-family: Arial, Helvetica, sans-serif;
+    
+}
+#gratitude button{
+    margin-top: 10px;
+    padding: 8px 16px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    background-color: #573232;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+#modal-gratitude{
+    display: none;
+}
+.header-gratitude{
+    background-image: url('../img/hinh3.jfif');
+    background-repeat: no-repeat;
+    background-size: 100%;
+    margin-top: 50px;
+    width: 100%;
+    height: 100vh;
+    position: relative;
+}
+.content-modal{
+    width: 500px;
+    height: 400px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    border: 0.5px solid rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    color: var(--bg-color);
+    z-index: 1000;
+}
+.content-modal textarea, .content-modal input{
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+    border: none;
+    outline: none;
+}
+.content-modal input{
+    width: 100%;
+    height: 70px;
+    
+}
+.content-modal textarea{
+    width: 100%;
+    height: 100%;
+}
+.content-modal span{
+    font-size: 25px;
+    text-align: center;
+}
+.content-modal button{
+    width: 100%;
+    padding: 10px;
+    font-size: 18px;
+    border: none;
+    border-radius: 5px;
+    background-color: #573232;
+    color: white;
+    cursor: pointer;
+}
+
+#close-modal{
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 24px;
+    color: var(--bg-color);
+    cursor: pointer;
+    transition: transform 0.3s ease-in-out, color 0.3s ease;
+}
+#close-modal:hover{
+    color: red;
+    transform: rotate(90deg);
+}   
+.validate{
+    color: red;
+    font-size: 14px !important;
+    text-align: left !important;
+}
+#back-to-top{
+    position: fixed;
+    right: 50px;
+    bottom: 50px;
+    width: 50px;
+    height: 50px;
+    background-color: rgb(253, 132, 132);
+    border-radius: 50%;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+#back-to-top:hover {
+    transform: translateY(-5px);
+}
